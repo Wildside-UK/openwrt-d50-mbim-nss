@@ -110,7 +110,7 @@ kmod-usb3
 kmod-wwan
 libatomic1
 libblkid1
-libblobmsg-json20261103
+libblobmsg-json20261127
 libbpf1
 libc
 libcomerr0
@@ -120,7 +120,7 @@ libext2fs2
 libgcc1
 libiperf3
 libjson-c5
-libjson-script20261103
+libjson-script20261127
 libmbedtls21
 libmnl0
 libncurses6
@@ -131,7 +131,7 @@ libpthread
 librt
 libsmartcols1
 libss2
-libubox20261103
+libubox20261127
 libubus20261028
 libuci20250120
 libuclient20201210
