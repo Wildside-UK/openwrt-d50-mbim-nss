@@ -13,13 +13,18 @@ from his.
   [ADCDS/openwrt-xiaomi-ax3000t-rd03v2](https://github.com/ADCDS/openwrt-xiaomi-ax3000t-rd03v2)
   v2.1.4, patch 964. Posted to ath11k and linux-wireless on 7 December 2026.
 
-The released images do not carry it and will not. The firmware's per-country
-tables are signed, so the only way to reach 5725-5850 under `country=GB` is a
-kernel-side override of the rules the firmware sends, and whether that is
-correct depends on where the router is and what it is set to. Ofcom IR 2030
-allows 5725-5850 MHz indoors at 200 mW EIRP and wireless-regdb carries the rule
-for GB, so 23 dBm indoors is within the UK allocation. That is a judgement for
-one installation, not a default to ship.
+Ofcom IR 2030 permits 5725-5850 MHz indoors at 200 mW EIRP and wireless-regdb
+has carried the same rule for GB since 2021, so channels 149-165 under
+`country=GB` at 23 dBm are within the UK allocation. The firmware's table is
+simply missing the band: it maps GB to the EU ETSI domain, which stops at
+5710 MHz. The patch fills that gap, for the matching country only, and never
+over a band the firmware already covers.
+
+The released images do not carry it and will not, for one reason: this copy
+raises the GB entry's ceiling to 29 dBm so the higher setting stays selectable
+on this hardware. Compliance then rests on whatever `txpower` is configured,
+wherever the image ends up. That is a fair call for one router set to 23 dBm
+indoors and a poor thing to hand to strangers.
 
 The kernel's vermagic and configuration hash come from the release being built,
 so every release needs its own build. A kernel module from one release will not
