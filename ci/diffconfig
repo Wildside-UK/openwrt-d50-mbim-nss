@@ -104,6 +104,7 @@ CONFIG_PACKAGE_kmod-inet-diag=m
 CONFIG_PACKAGE_kmod-iptunnel=m
 CONFIG_PACKAGE_kmod-l2tp=m
 CONFIG_PACKAGE_kmod-netlink-diag=m
+CONFIG_PACKAGE_kmod-nf-conntrack-netlink=m
 CONFIG_PACKAGE_kmod-nf-socket=m
 CONFIG_PACKAGE_kmod-nf-tproxy=m
 CONFIG_PACKAGE_kmod-nfnetlink-queue=m
