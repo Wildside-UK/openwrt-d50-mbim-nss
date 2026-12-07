@@ -1,0 +1,22 @@
+Subject: [LOCAL] wifi: ath11k: raise the GB 5.8 GHz ceiling to 29 dBm
+
+Local to this branch, on top of patch 964. Not for upstream and not for any
+released image: 964 carries the wireless-regdb rule for GB, 23 dBm, and that is
+the number to submit. This raises the ceiling so the full range the QCN9074
+firmware offers stays selectable on one router, where the operator sets the
+power deliberately. Ofcom IR 2030 allows 200 mW EIRP indoors, which is 23 dBm,
+so anything above that is the operator's decision and not a default.
+
+Steve, 7 December 2026: keep the radio at 29.
+---
+--- a/drivers/net/wireless/ath/ath11k/reg.c
++++ b/drivers/net/wireless/ath/ath11k/reg.c
+@@ -40,7 +40,7 @@
+ 	/* Ofcom IR 2030: RLANs in 5725-5850 MHz, indoors, 200 mW EIRP, no
+ 	 * DFS. wireless-regdb has carried the same rule for GB since 2021.
+ 	 */
+-	{ "GB", 5725, 5850, 80, 23, NL80211_RRF_NO_OUTDOOR },
++	{ "GB", 5725, 5850, 80, 29, NL80211_RRF_NO_OUTDOOR },
+ };
+ 
+ static const struct ieee80211_regdomain ath11k_world_regd = {
