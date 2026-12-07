@@ -12,6 +12,9 @@ from his.
   NO-OUTDOOR, which the ath11k firmware's regulatory database leaves out. From
   [ADCDS/openwrt-xiaomi-ax3000t-rd03v2](https://github.com/ADCDS/openwrt-xiaomi-ax3000t-rd03v2)
   v2.1.4, patch 964, unchanged.
+- `999-999-d50-965`: raises that ceiling to 29 dBm. Local to this branch, never
+  upstream and never in a released image: above 23 dBm is the operator's
+  decision for one installation, not a default.
 
 Ofcom IR 2030 permits 5725-5850 MHz indoors at 200 mW EIRP and wireless-regdb
 has carried the same rule for GB since 2021, so channels 149-165 under
