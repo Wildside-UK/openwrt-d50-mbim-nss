@@ -25,6 +25,17 @@ cd "$T"; git checkout -q "$TREE_REV"
 cp "$PUB/ci/feeds.conf" feeds.conf
 ./scripts/feeds update -a >/dev/null
 ./scripts/feeds install -a >/dev/null
+# A restored cache is moved in, not copied: the runner has little spare disk and
+# moving is seconds rather than minutes. A wrong tree's staging_dir would give the
+# kmods the wrong vermagic, and the check against kuncy7's own feed kmod below
+# fails loudly on that, so a stale cache cannot ship a bad module.
+if [ -n "${KMODS_CACHE:-}" ]; then
+	for d in dl staging_dir; do
+		[ -d "$KMODS_CACHE/$d" ] || continue
+		echo "== cache: restoring $d"; rm -rf "$T/$d"; mv "$KMODS_CACHE/$d" "$T/$d"
+	done
+fi
+
 for p in "$PUB"/patches/openwrt/*.patch "$PUB"/patches/umbim/*.patch; do
 	[ -e "$p" ] || continue
 	echo "   public $(basename "$p")"; git apply "$p"
@@ -79,4 +90,15 @@ echo "   GB table present in our ath11k.ko, absent from the feed's"
 
 { echo "TAG=$TAG"; echo "PUBLIC=$PUB_SHA"; echo "TREE_REV=$TREE_REV"; echo "RELEASE=$((REL + REL_ADD))"; echo "VERMAGIC=$B"; } > "$OUT/BUILD"
 (cd "$OUT" && sha256sum *.apk > sha256sums)
+# Last, so the vermagic check above still has staging_dir/host/bin/apk.
+if [ -n "${KMODS_CACHE:-}" ]; then
+	mkdir -p "$KMODS_CACHE"
+	for d in dl staging_dir; do
+		rm -rf "$KMODS_CACHE/$d"
+		[ -d "$T/$d" ] && mv "$T/$d" "$KMODS_CACHE/$d"
+	done
+	echo "== cache: dl and staging_dir put by for the next run"
+	du -sh "$KMODS_CACHE"/* 2>/dev/null || true
+fi
+
 ls -la "$OUT"; cat "$OUT/BUILD"

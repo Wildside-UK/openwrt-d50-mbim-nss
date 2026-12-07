@@ -38,8 +38,33 @@ jobs:
           [ -n "$sha" ] || sha=$ref
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
+      - name: Cache key
+        id: ck
+        run: repo/ci/cache-key.sh "${{ steps.pub.outputs.sha }}" >> "$GITHUB_OUTPUT"
+
+      # Tools and toolchain are about half the build and do not depend on
+      # patches/mac80211, so rebuilding the GB patch reuses them.
+      - uses: actions/cache/restore@v4
+        id: tc
+        with:
+          key: tc-${{ steps.ck.outputs.key }}
+          path: |
+            ${{ runner.temp }}/cache/dl
+            ${{ runner.temp }}/cache/staging_dir
+
       - name: Build
+        env:
+          KMODS_CACHE: ${{ runner.temp }}/cache
         run: repo/ci/build-kmods.sh "${{ steps.pub.outputs.sha }}" "$RUNNER_TEMP/w" "$GITHUB_WORKSPACE/out"
+
+      - name: Save the tools and toolchain
+        if: success() && steps.tc.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          key: tc-${{ steps.ck.outputs.key }}
+          path: |
+            ${{ runner.temp }}/cache/dl
+            ${{ runner.temp }}/cache/staging_dir
 
       - name: Name
         id: name

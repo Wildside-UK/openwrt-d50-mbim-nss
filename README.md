@@ -41,3 +41,18 @@ than the default one cannot be started by hand.
 Artifact `home-kmods-<tag>-<sha>`: the six kmod apks, `BUILD` (release tag,
 public commit, kuncy7 tree revision, `PKG_RELEASE`, vermagic) and `sha256sums`.
 Roughly three hours on a GitHub runner.
+
+## The tools and toolchain cache
+
+A full run is about three hours, and roughly half of that is `tools/install` and
+`toolchain/install`, which depend on the kuncy7 tree revision, the config, the
+feeds and the public patches - never on `patches/mac80211`. `ci/cache-key.sh`
+builds the key from the first four, so changing the GB patch and rebuilding
+reuses them and only the kernel and mac80211 are compiled again.
+
+A new kuncy7 release changes the tree revision, so its first build is a miss and
+pays the full three hours. That is the one case where there is nothing to reuse.
+
+A stale or wrong cache cannot ship a bad module: `ci/build-kmods.sh` checks the
+vermagic of our `ath11k.ko` against kuncy7's own kmod for that release and fails
+if they differ.
