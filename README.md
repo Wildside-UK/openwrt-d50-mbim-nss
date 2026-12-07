@@ -8,10 +8,10 @@ never replaces them, and a check against kuncy7's own `kmod-ath11k` for the same
 release: same vermagic, same module list, the patch present in ours and absent
 from his.
 
-- `999-999-d50-964`: GB gets 5725-5850 MHz (channels 149-165), which the ath11k
-  firmware's regulatory database leaves out. From
+- `999-999-d50-964`: GB gets 5725-5850 MHz (channels 149-165) at 23 dBm,
+  NO-OUTDOOR, which the ath11k firmware's regulatory database leaves out. From
   [ADCDS/openwrt-xiaomi-ax3000t-rd03v2](https://github.com/ADCDS/openwrt-xiaomi-ax3000t-rd03v2)
-  v2.1.4, patch 964. Posted to ath11k and linux-wireless on 7 December 2026.
+  v2.1.4, patch 964, unchanged.
 
 Ofcom IR 2030 permits 5725-5850 MHz indoors at 200 mW EIRP and wireless-regdb
 has carried the same rule for GB since 2021, so channels 149-165 under
@@ -20,11 +20,10 @@ simply missing the band: it maps GB to the EU ETSI domain, which stops at
 5710 MHz. The patch fills that gap, for the matching country only, and never
 over a band the firmware already covers.
 
-The released images do not carry it and will not, for one reason: this copy
-raises the GB entry's ceiling to 29 dBm so the higher setting stays selectable
-on this hardware. Compliance then rests on whatever `txpower` is configured,
-wherever the image ends up. That is a fair call for one router set to 23 dBm
-indoors and a poor thing to hand to strangers.
+The released images do not carry it. It is an out-of-tree change to how the
+driver handles the regulatory rules the firmware sends, posted to ath11k and
+linux-wireless on 7 December 2026 and not reviewed by anyone yet. Until it is,
+it stays on one router.
 
 The kernel's vermagic and configuration hash come from the release being built,
 so every release needs its own build. A kernel module from one release will not

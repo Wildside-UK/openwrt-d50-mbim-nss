@@ -2,9 +2,7 @@ From: ADCDS <https://github.com/ADCDS>
 Subject: [PATCH] wifi: ath11k: add the UK 5.8 GHz band missing from the fw regdb
 
 Taken from ADCDS/openwrt-xiaomi-ax3000t-rd03v2 v2.1.4 (GPL-2.0), patch
-964, unchanged except the power ceiling of the GB entry: 29 dBm instead
-of 23, so the higher setting stays selectable on the D50's QCN9074. The
-image sets the radio to 23 dBm by default (Ofcom IR 2030: 200 mW EIRP).
+964, unchanged.
 
 ath11k is a self-managed wiphy: the channels it offers come from the
 regulatory rules the firmware sends for the configured country. On
@@ -49,7 +47,7 @@ wireless-regdb rule.
 +	/* Ofcom IR 2030: RLANs in 5725-5850 MHz, indoors, 200 mW EIRP, no
 +	 * DFS. wireless-regdb has carried the same rule for GB since 2021.
 +	 */
-+	{ "GB", 5725, 5850, 80, 29, NL80211_RRF_NO_OUTDOOR },
++	{ "GB", 5725, 5850, 80, 23, NL80211_RRF_NO_OUTDOOR },
 +};
 +
  static const struct ieee80211_regdomain ath11k_world_regd = {
