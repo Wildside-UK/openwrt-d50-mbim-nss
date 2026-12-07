@@ -1,0 +1,53 @@
+name: D50 home kmods
+
+# Wi-Fi kmods for one router, not for the released images: see this branch's README.
+# Runs on every push to this branch, for the commit named in PUBLIC_REF (a workflow
+# on a branch other than the default one cannot be started by hand). TRIGGER only
+# exists so that a rebuild of the same commit is still a change to push.
+on:
+  push:
+    branches: [home-kmods]
+    paths-ignore: [README.md]
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h /
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq build-essential clang flex bison g++ gawk gcc-multilib g++-multilib \
+            gettext git libncurses-dev libssl-dev python3-dev python3-setuptools rsync swig unzip \
+            zlib1g-dev file wget zstd
+
+      - uses: actions/checkout@v4
+        with:
+          path: repo
+
+      - name: Resolve the public commit
+        id: pub
+        run: |
+          ref=$(tr -d ' \n' < repo/PUBLIC_REF)
+          sha=$(git ls-remote https://github.com/Wildside-UK/openwrt-d50-mbim-nss.git "$ref" | cut -f1 | head -1)
+          [ -n "$sha" ] || sha=$ref
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+      - name: Build
+        run: repo/ci/build-kmods.sh "${{ steps.pub.outputs.sha }}" "$RUNNER_TEMP/w" "$GITHUB_WORKSPACE/out"
+
+      - name: Name
+        id: name
+        run: echo "tag=$(sed -n 's/^TAG=//p' out/BUILD)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          if-no-files-found: error
+          name: home-kmods-${{ steps.name.outputs.tag }}-${{ steps.pub.outputs.sha }}
+          path: out/
+          retention-days: 90
