@@ -11,7 +11,15 @@ git clone -q --filter=blob:none https://github.com/Wildside-UK/openwrt-d50-mbim-
 git -C "$D" checkout -q "$SHA"
 TREE_REV=$(sed -nE 's/^TREE_REV=([0-9a-f]{40}).*/\1/p' "$D/ci/build.sh")
 [ -n "$TREE_REV" ] || { echo "no TREE_REV in ci/build.sh at $SHA" >&2; exit 1; }
-H=$( { cat "$D/ci/diffconfig" "$D/ci/feeds.conf" "$D/ci/distfeeds.list"
-        cat "$D"/patches/openwrt/*.patch "$D"/patches/umbim/*.patch 2>/dev/null
-      } | sha256sum | cut -c1-12 )
+# Each glob is guarded: patches/umbim is empty at some commits, and an unmatched
+# glob would make cat fail and take the script with it under set -e.
+inputs() {
+	cat "$D/ci/diffconfig" "$D/ci/feeds.conf" "$D/ci/distfeeds.list"
+	for p in "$D"/patches/openwrt/*.patch "$D"/patches/umbim/*.patch; do
+		[ -e "$p" ] || continue
+		cat "$p"
+	done
+	return 0
+}
+H=$(inputs | sha256sum | cut -c1-12)
 echo "key=${TREE_REV:0:12}-$H"
