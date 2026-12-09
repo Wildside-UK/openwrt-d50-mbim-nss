@@ -7,7 +7,7 @@ REPO=$(dirname "$HERE")
 WORK=$1
 
 TREE=https://github.com/kuncy7/openwrt-nss-edma.git
-TREE_REV=48a2fa4b7097e3a1ed6b4d3c5bb0f178d259da95   # release ipq50xx-2026.11.30
+TREE_REV=a31cdf70641924b41e3370d17587b8629dd71d13   # release ipq50xx-2026.12.09
 DEVICE=xunison_exigo-hub-d50-5g
 
 if [ ! -d "$WORK/.git" ]; then
