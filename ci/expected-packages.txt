@@ -132,7 +132,7 @@ librt
 libsmartcols1
 libss2
 libubox20261127
-libubus20261028
+libubus20261123
 libuci20250120
 libuclient20201210
 libucode20261009
@@ -180,6 +180,7 @@ umbim
 urandom-seed
 urngd
 usign
+ustp
 wifi-scripts
 wireless-regdb
 wpad-basic-mbedtls
