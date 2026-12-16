@@ -48,6 +48,11 @@ grep -q '^CONFIG_IB=y' .config
 echo "== download"
 make download -j8
 
+# Before the long part: do the patches we drop into package sources still
+# apply? Upstream absorbing one of ours is a normal event and used to surface
+# 85 minutes in, as a package prepare failure (issue #22, uclient).
+"$HERE/check-patches.sh" "$WORK"
+
 echo "== build ($DEVICE only)"
 if ! make -j$(($(nproc) + 1)) TARGET_DEVICES="$DEVICE"; then
 	make -j1 V=s TARGET_DEVICES="$DEVICE" 2>&1 | tail -300
