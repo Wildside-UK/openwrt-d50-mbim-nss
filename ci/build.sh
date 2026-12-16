@@ -7,7 +7,7 @@ REPO=$(dirname "$HERE")
 WORK=$1
 
 TREE=https://github.com/kuncy7/openwrt-nss-edma.git
-TREE_REV=a811fe3100f4d424893bacb4ff632e4f530ad517   # release ipq50xx-2026.12.11
+TREE_REV=b058e8c9ccd71623c1f49f1b65051a9d31964d90   # release ipq50xx-2026.12.15
 DEVICE=xunison_exigo-hub-d50-5g
 
 if [ ! -d "$WORK/.git" ]; then
@@ -47,6 +47,11 @@ grep -q '^CONFIG_IB=y' .config
 
 echo "== download"
 make download -j8
+
+# Before the long part: do the patches we drop into package sources still
+# apply? Upstream absorbing one of ours is a normal event and used to surface
+# 85 minutes in, as a package prepare failure (issue #22, uclient).
+"$HERE/check-patches.sh" "$WORK"
 
 echo "== build ($DEVICE only)"
 if ! make -j$(($(nproc) + 1)) TARGET_DEVICES="$DEVICE"; then

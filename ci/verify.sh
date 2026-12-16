@@ -9,7 +9,7 @@ B=$WORK/bin/targets/qualcommax/ipq50xx
 U=$WORK/staging_dir/host/bin/unsquashfs4
 OD=$(ls "$WORK"/staging_dir/toolchain-*/bin/aarch64-openwrt-linux-musl-objdump)
 DEVICE=xunison_exigo-hub-d50-5g
-KERNEL_HASH=601879a7e2b79e696e4c94d768d5b577   # kuncy7's ipq50xx-2026.12.11 kernel
+KERNEL_HASH=5fe23459386688386994fd0a4c6ba1b0   # kuncy7's ipq50xx-2026.12.15 kernel
 fail=0
 bad() { echo "FAIL: $*"; fail=1; }
 

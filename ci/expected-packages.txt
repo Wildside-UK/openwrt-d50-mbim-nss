@@ -22,7 +22,6 @@ jansson4
 jshn
 jsonfilter
 kernel
-kmod-ath
 kmod-ath11k
 kmod-ath11k-ahb
 kmod-ath11k-pci
