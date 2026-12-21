@@ -1,5 +1,5 @@
 diff --git a/target/linux/qualcommax/image/ipq50xx.mk b/target/linux/qualcommax/image/ipq50xx.mk
-index 1f4fb5b827..92ce2f4c04 100644
+index ed22f65273..9159834549 100644
 --- a/target/linux/qualcommax/image/ipq50xx.mk
 +++ b/target/linux/qualcommax/image/ipq50xx.mk
 @@ -178,7 +178,7 @@ define Device/cmcc_rax3000q
@@ -29,7 +29,7 @@ index 1f4fb5b827..92ce2f4c04 100644
  
  define Device/linksys_mr5500
  	$(call Device/linksys_ipq50xx_mx_base)
-@@ -862,7 +862,7 @@ define Device/tplink_re700x
+@@ -864,7 +864,7 @@ define Device/tplink_re700x
  	DEVICE_PACKAGES := ath11k-firmware-ipq5018-qcn6122 \
  		ipq-wifi-tplink_re700x kmod-phy-realtek
  endef
@@ -38,7 +38,7 @@ index 1f4fb5b827..92ce2f4c04 100644
  
  define Device/tplink_ex511-v2
  	$(call Device/FitImageLzma)
-@@ -941,7 +941,7 @@ define Device/wallys_dr5018s
+@@ -943,7 +943,7 @@ define Device/wallys_dr5018s
  	DEVICE_PACKAGES := ath11k-firmware-ipq5018-qcn6122 \
  		ipq-wifi-wallys_dr5018s
  endef
@@ -47,7 +47,7 @@ index 1f4fb5b827..92ce2f4c04 100644
  
  define Device/xiaomi_ipq50xx_ax_base
  	$(call Device/FitImage)
-@@ -1017,7 +1017,12 @@ define Device/xunison_exigo-hub-d50-5g
+@@ -1019,7 +1019,12 @@ define Device/xunison_exigo-hub-d50-5g
  		kmod-mhi-pci-generic \
  		kmod-mhi-wwan-ctrl \
  		kmod-mhi-wwan-mbim \
